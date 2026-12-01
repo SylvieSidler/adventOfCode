@@ -2,10 +2,12 @@
 
 [https://adventofcode.com/2026](https://adventofcode.com/2026)
 
-1 challenge par jour jusqu'à Noël : 1ère partie codée en Rust à la main pour travailler la logique algorithmique puis corrigée par Claude
+1 challenge de programmation par jour jusqu'à Noël : codé en Rust à la main pour travailler la logique algorithmique puis corrigée par Claude
+
+Selon Eric Wastl, créateur de l'_Advent of code_ : 
+> [C'est] un calendrier de l'Avent proposant de petites énigmes de programmation adaptées à différents niveaux de compétence, que l'on peut résoudre dans le langage de programmation de son choix. Les utilisateurs s'en servent pour se préparer à des entretiens d'embauche, dans le cadre de formations en entreprise, pour des travaux universitaires, comme exercices d'entraînement, pour des concours de rapidité ou encore pour se lancer des défis les uns aux autres.
 
 ## Jour 1 : identifiants les plus fréquents
-
 On reçoit une liste d'identifiants (un par ligne) et il faut trouver les trois qui apparaissent le plus souvent. Le résultat attendu est le produit de ces trois identifiants (186276 pour l'exemple : 76 × 57 × 43).
 
 ```
@@ -16,7 +18,7 @@ pour chaque id dans la liste:
         compteur[id] ← compteur[id] + 1
     sinon:
         compteur[id] ← 1paires ← toutes les paires (id, nombre) du compteur
-trier paires par nombre décroissant, puis par id croissant
+trier les paires par occurrences décroissantes
 
 top3 ← les 3 premiers ids de paires
 résultat ← top3[0] × top3[1] × top3[2]
@@ -36,5 +38,5 @@ pour chaque (id, nombre) dans compteur:
         insérer (nombre, id) à sa bonne place dans top3
         (décaler les entrées plus faibles, éjecter la dernière)
 
-afficher top3[0].id × top3[1].id × top3[2].id
+résultat ← top3[0].id × top3[1].id × top3[2].id
 ```
